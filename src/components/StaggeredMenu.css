@@ -1,0 +1,177 @@
+/* StaggeredMenu — themed to the portfolio (dark + lime accent) */
+.staggered-menu-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  pointer-events: none;
+  --sm-accent: #d4ff3a;
+}
+
+/* Toggle button — sits top-right where the hamburger was */
+.sm-toggle {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 140;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+  color: #fff;
+  font-family: var(--mono, "JetBrains Mono", monospace);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
+}
+.sm-toggle-textWrap {
+  position: relative;
+  height: 1em;
+  overflow: hidden;
+  display: inline-block;
+  width: 44px;
+  text-align: right;
+}
+.sm-toggle-textInner {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.sm-toggle-line {
+  height: 1em;
+  display: block;
+}
+.sm-icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+}
+.sm-icon-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+.sm-icon-line-v { transform: translateY(-50%) rotate(90deg); }
+
+/* Prelayers + panel */
+.sm-prelayer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+}
+
+.staggered-menu-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--bg, #0a0a0b);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: auto;
+  display: flex;
+  padding: 96px 32px 40px;
+  overflow-y: auto;
+}
+.staggered-menu-wrapper[data-open] .sm-prelayer,
+.staggered-menu-wrapper[data-open] .staggered-menu-panel {
+  /* visibility handled by transform; nothing extra needed */
+}
+
+.sm-panel-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  gap: 40px;
+}
+
+.sm-panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sm-panel-itemWrap { overflow: hidden; }
+.sm-panel-item {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  color: #fff;
+  font-family: var(--sans, "Space Grotesk", sans-serif);
+  font-size: clamp(36px, 12vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.sm-panel-item:hover { color: var(--sm-accent); }
+.sm-panel-itemLabel {
+  display: inline-block;
+  transform-origin: 0% 100%;
+  will-change: transform;
+}
+/* Numbering */
+.sm-panel-list[data-numbering] { counter-reset: smItem; }
+.sm-panel-list[data-numbering] .sm-panel-item::after {
+  counter-increment: smItem;
+  content: "0" counter(smItem);
+  position: absolute;
+  top: 0.25em;
+  right: -1.6em;
+  font-family: var(--mono, "JetBrains Mono", monospace);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sm-accent);
+  opacity: var(--sm-num-opacity, 0);
+}
+
+/* Socials */
+.sm-socials { display: flex; flex-direction: column; gap: 12px; }
+.sm-socials-title {
+  font-family: var(--mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sm-accent);
+  margin: 0;
+}
+.sm-socials-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.sm-socials-link {
+  font-family: var(--sans, "Space Grotesk", sans-serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-2, #a8a8a3);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.sm-socials-link:hover { color: var(--sm-accent); }
+
+/* Only show on phone-sized screens (where the hamburger appears) */
+.staggered-menu-wrapper { display: none; }
+@media (max-width: 600px) {
+  .staggered-menu-wrapper { display: block; }
+}
